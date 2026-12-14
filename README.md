@@ -67,6 +67,17 @@ flowchart TB
 | **Polite crawling** | robots.txt is respected, requests are rate-limited to about 1/s per host and cached, and the User-Agent identifies the tool. |
 | **Secrets stay local** | OAuth client, token (written `0600`, never printed), tracker, drafts, cache and send log all live in `data/` (`0700`, gitignored). Personal settings live in a gitignored `outreach.env`. |
 
+## Stack
+
+| Layer | Technology |
+|---|---|
+| Language | Python 3.11+ |
+| Fetching and parsing | httpx (with a per-hop redirect guard), BeautifulSoup, dnspython (MX checks) |
+| LLM | Ollama on `127.0.0.1` (extraction and one personal line per email) |
+| Email | Gmail API (google-api-python-client, OAuth desktop flow) |
+| Storage | CSV tracker and JSON logs in a gitignored `data/` |
+| Tests and CI | pytest with a fake Gmail, GitHub Actions (Python 3.11 to 3.13) |
+
 ## Setup
 
 ```bash
